@@ -1,0 +1,358 @@
+/*
+ * The invoice app's design tokens, from the Figma file's "Design System" page, laid over the RSK kit's.
+ * #7C5DFA purple · #9277FF its hover · #1E2139 / #252945 night panels · #DFE3FA lines · #888EB0 / #7E88C3 / #858BB2 quiet text
+ * #0C0E16 ink · #EC5757 red · #FF9797 its hover · #F8F8FB light page · #141625 dark page
+ */
+:root,
+.light {
+  --brand: #7c5dfa;
+  --brand-light: #9277ff;
+  --danger-light: #ff9797;
+  --nav: #373b53;
+  --nav-line: #494e6e;
+  --nav-icon: #7e88c3;
+  --nav-icon-hover: #dfe3fa;
+
+  --canvas: #f8f8fb;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f9fafe;
+  --overlay: rgb(0 0 0 / 0.5);
+  --drawer: #ffffff;
+  --actions: #ffffff;
+  --field: #ffffff;
+  --box: #dfe3fa;
+  --sum: #373b53;
+
+  --fg: #0c0e16;
+  --fg-muted: #888eb0;
+  --label: #7e88c3;
+  --client: #858bb2;
+  --section: #777f98;
+  --border: #dfe3fa;
+  --border-strong: #dfe3fa;
+  --border-subtle: #dfe3fa;
+  --hover: #f9fafe;
+
+  --quiet: #f9fafe;
+  --quiet-fg: #7e88c3;
+  --quiet-hover: #dfe3fa;
+  --quiet-hover-fg: #7e88c3;
+  --deep: #373b53;
+  --deep-fg: #888eb0;
+  --deep-hover: #0c0e16;
+
+  --paid: #33d69f;
+  --pending: #ff8f00;
+  --draft: #373b53;
+
+  --danger: #ec5757;
+  --accent: #7c5dfa;
+  --accent-fg: #ffffff;
+  --accent-hover: #9277ff;
+  --ring: #7c5dfa;
+  --ink-thickness: 0px;
+  --shadow-panel: 0 0.625rem 0.625rem -0.625rem rgb(72 84 159 / 0.1);
+  --shadow-popup: 0 0.625rem 1.25rem rgb(72 84 159 / 0.25);
+}
+
+.dark {
+  --nav: #1e2139;
+
+  --canvas: #141625;
+  --surface: #1e2139;
+  --surface-raised: #252945;
+  --surface-sunken: #252945;
+  --drawer: #141625;
+  --actions: #1e2139;
+  --field: #1e2139;
+  --box: #1e2139;
+  --sum: #0c0e16;
+
+  --fg: #ffffff;
+  --fg-muted: #dfe3fa;
+  --label: #dfe3fa;
+  --client: #ffffff;
+  --border: #252945;
+  --border-strong: #494e6e;
+  --border-subtle: #1e2139;
+  --hover: #1e2139;
+
+  --quiet: #252945;
+  --quiet-fg: #dfe3fa;
+  --quiet-hover: #ffffff;
+  --quiet-hover-fg: #7e88c3;
+  --deep-fg: #dfe3fa;
+  --deep-hover: #1e2139;
+
+  --draft: #dfe3fa;
+
+  --accent: #7c5dfa;
+  --accent-fg: #ffffff;
+  --accent-hover: #9277ff;
+  --ring: #9277ff;
+  --shadow-popup: 0 0.625rem 1.25rem rgb(0 0 0 / 0.25);
+}
+
+/* Paper is white whatever the screen is. */
+@media print {
+  :root {
+    background: #ffffff !important;
+    color-scheme: light !important;
+  }
+  .dark {
+    --canvas: #ffffff;
+    --surface: #ffffff;
+    --surface-sunken: #f9fafe;
+    --sum: #373b53;
+    --fg: #0c0e16;
+    --fg-muted: #888eb0;
+    --label: #7e88c3;
+  }
+  .light {
+    --canvas: #ffffff;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+}
+
+@theme inline {
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
+  --color-danger-light: var(--danger-light);
+  --color-nav: var(--nav);
+  --color-nav-line: var(--nav-line);
+  --color-nav-icon: var(--nav-icon);
+  --color-nav-icon-hover: var(--nav-icon-hover);
+  --color-drawer: var(--drawer);
+  --color-actions: var(--actions);
+  --color-field: var(--field);
+  --color-box: var(--box);
+  --color-sum: var(--sum);
+  --color-label: var(--label);
+  --color-client: var(--client);
+  --color-section: var(--section);
+  --color-quiet: var(--quiet);
+  --color-quiet-fg: var(--quiet-fg);
+  --color-quiet-hover: var(--quiet-hover);
+  --color-quiet-hover-fg: var(--quiet-hover-fg);
+  --color-deep: var(--deep);
+  --color-deep-fg: var(--deep-fg);
+  --color-deep-hover: var(--deep-hover);
+  --color-paid: var(--paid);
+  --color-pending: var(--pending);
+  --color-draft: var(--draft);
+  --shadow-panel: var(--shadow-panel);
+  --shadow-popup: var(--shadow-popup);
+}
+
+@theme {
+  --radius-panel: 0.5rem;
+  --radius-chip: 0.375rem;
+  --radius-drawer: 1.25rem;
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 64rem;
+  /* The list's columns: code, due date, client, amount, status, arrow. */
+  --grid-template-columns-row-tablet: 5.4375rem 8.9375rem 1fr auto 9rem 1.6875rem;
+  --grid-template-columns-row: 6.4375rem 9.4375rem 1fr auto 9rem 1.6875rem;
+  --grid-template-columns-parties: 8.6875rem 1fr;
+  --grid-template-columns-parties-wide: 12.25rem 12.6875rem 1fr;
+  /* The items on an invoice, and in its form. */
+  --grid-template-columns-lines: 1fr 2.5rem 7.125rem 8.5625rem;
+  --grid-template-columns-item: 4rem 6.25rem 1fr 0.8125rem;
+  --grid-template-columns-item-wide: 13.375rem 2.875rem 6.25rem 1fr 0.8125rem;
+}
+
+/* The design system's text styles: size, weight, line height and tracking together. */
+@utility type-title {
+  font: 700 1.5rem/1.375rem var(--font-sans);
+  letter-spacing: -0.0469rem;
+
+  @media (width >= 48rem) {
+    font-size: 2.25rem;
+    line-height: 2.0625rem;
+    letter-spacing: -0.0706rem;
+  }
+}
+@utility type-heading {
+  font: 700 1.5rem/1.375rem var(--font-sans);
+  letter-spacing: -0.0469rem;
+}
+@utility type-panel-title {
+  font: 700 1.5rem/2rem var(--font-sans);
+  letter-spacing: -0.0313rem;
+}
+@utility type-section {
+  font: 700 1.125rem/2rem var(--font-sans);
+  letter-spacing: -0.0238rem;
+}
+@utility type-strong {
+  font: 700 0.9375rem/0.9375rem var(--font-sans);
+  letter-spacing: -0.0156rem;
+}
+@utility type-strong-tall {
+  font: 700 0.9375rem/1.25rem var(--font-sans);
+  letter-spacing: -0.0156rem;
+}
+@utility type-body {
+  font: 500 0.8125rem/1.125rem var(--font-sans);
+  letter-spacing: -0.0063rem;
+}
+@utility type-line {
+  font: 500 0.8125rem/0.9375rem var(--font-sans);
+  letter-spacing: -0.0063rem;
+}
+@utility type-prose {
+  font: 500 0.8125rem/1.375rem var(--font-sans);
+  letter-spacing: -0.0063rem;
+}
+@utility type-error {
+  font: 600 0.625rem/0.9375rem var(--font-sans);
+  letter-spacing: -0.0131rem;
+}
+
+/* Tracking breaks Arabic's joined letters, and its face is wider than the Latin one. */
+[lang='ar'] [class*='type-'] {
+  letter-spacing: 0;
+}
+[lang='ar'] :is(.type-strong, .type-strong-tall) {
+  font-size: 0.875rem;
+}
+[lang='ar'] :is(.type-line, .type-body, .type-prose) {
+  font-size: 0.75rem;
+}
+[lang='ar'] .type-error {
+  font-size: 0.6875rem;
+}
+
+/* The page's one column: 327, 672 and 730 pixels on the three designs, centred on the whole window. */
+@utility invoice-column {
+  width: min(100% - 3rem, 45.625rem);
+  margin-inline: auto;
+
+  @media (48rem <= width < 64rem) {
+    width: min(100% - 6rem, 42rem);
+  }
+}
+/* An open invoice is a little wider than the list on a tablet. */
+@utility invoice-column-view {
+  @media (48rem <= width < 64rem) {
+    width: min(100% - 5rem, 43rem);
+  }
+}
+
+/* The logo's tile: the lower half is lighter, under a curve. */
+@utility logo-tile {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 50% 0 -50% 0;
+    background: var(--brand-light);
+    border-start-start-radius: 1.25rem;
+  }
+}
+
+/* The status colours its own chip, faintly. */
+@utility status-chip {
+  background: color-mix(in srgb, currentcolor 6%, transparent);
+}
+
+/* The page dims out behind the form's buttons. */
+@utility drawer-fade {
+  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.07));
+
+  .dark & {
+    background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.25));
+  }
+}
+
+@utility drawer-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Text runs in its own direction ("19 Union Terrace" in the Arabic form too), from the page's side of the box. */
+@utility own-direction {
+  unicode-bidi: plaintext;
+
+  [dir='rtl'] & {
+    text-align: right;
+  }
+}
+
+/* The design marks the chosen option by nothing at all. */
+@utility plain-choice {
+  text-decoration-line: none !important;
+}
+
+/* The sign-in pages' kit fields and buttons, sized and shaped like the invoice form's. */
+@utility auth-look {
+  input {
+    font: 700 0.9375rem/0.9375rem var(--font-sans);
+  }
+  input,
+  [data-slot='input'] {
+    min-height: 3rem;
+    border-radius: 0.25rem;
+  }
+  button[type='submit'] {
+    font: 700 0.9375rem/0.9375rem var(--font-sans);
+    height: 3rem;
+    border-radius: 9999px;
+  }
+}
+
+/* The kit's calendar, in the design's clothes. */
+@utility day-picker {
+  --cell-size: 1.9286rem !important;
+
+  .rdp-month {
+    gap: 1rem;
+  }
+  .rdp-nav {
+    padding-inline: 0;
+    height: 2.125rem;
+    color: var(--brand);
+  }
+  .rdp-nav button {
+    color: var(--brand);
+    background: none;
+  }
+  .rdp-month_caption {
+    height: 2.125rem;
+  }
+  .rdp-caption_label {
+    font: 700 0.9375rem/0.9375rem var(--font-sans);
+  }
+  .rdp-weekdays {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .rdp-week {
+    margin-top: 0;
+  }
+  button[data-day] {
+    font: 700 0.9375rem/0.9375rem var(--font-sans);
+    letter-spacing: -0.0156rem;
+    background: none;
+    box-shadow: none;
+  }
+  button[data-day]:is(:hover, [data-selected-single='true']) {
+    color: var(--brand);
+  }
+  button[data-outside='true'] {
+    color: var(--fg);
+    opacity: 0.08;
+  }
+}
