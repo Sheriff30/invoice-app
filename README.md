@@ -2,7 +2,7 @@
 
 Create, send and track invoices, in English and Arabic, light and dark.
 
-**Challenge:** [Invoice app on Frontend Mentor](https://www.frontendmentor.io/challenges/invoice-app-i7KaLTQjl) · **Live URL:** not deployed yet
+**Challenge:** [Invoice app on Frontend Mentor](https://www.frontendmentor.io/challenges/invoice-app-i7KaLTQjl) · **Live URL:** https://invoice-app-ten-drab.vercel.app
 
 A demo: nothing is emailed or charged.
 
