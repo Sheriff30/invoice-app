@@ -33,6 +33,9 @@ export default function AppLayout() {
         >
           <Outlet />
         </Suspense>
+        <p lang="en" dir="ltr" className="text-fg-muted px-6 pb-8 text-center text-sm print:hidden">
+          Made with love by Sherif Fouad
+        </p>
       </main>
       <ScrollRestoration />
     </>
