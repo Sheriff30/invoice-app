@@ -12,5 +12,14 @@
     "account": "Account"
   },
   "skipToContent": "Skip to content",
-  "invoices": "Invoices"
+  "invoices": "Invoices",
+  "overview": "Overview",
+  "quotes": "Quotes",
+  "repeat": "Repeating",
+  "clients": "Clients",
+  "time": "Time",
+  "expenses": "Expenses",
+  "bank": "Bank",
+  "reports": "Reports",
+  "settings": "Settings"
 }

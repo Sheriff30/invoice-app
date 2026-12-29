@@ -12,5 +12,14 @@
     "account": "الحساب"
   },
   "skipToContent": "تخطَّ إلى المحتوى",
-  "invoices": "الفواتير"
+  "invoices": "الفواتير",
+  "overview": "نظرة عامة",
+  "quotes": "عروض الأسعار",
+  "repeat": "المتكررة",
+  "clients": "العملاء",
+  "time": "الوقت",
+  "expenses": "المصروفات",
+  "bank": "البنك",
+  "reports": "التقارير",
+  "settings": "الإعدادات"
 }

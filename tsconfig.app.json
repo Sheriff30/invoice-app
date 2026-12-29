@@ -29,6 +29,7 @@
       "@contexts": ["./src/lib/contexts/index"],
       "@constants": ["./src/lib/constants/index"],
       "@utils": ["./src/lib/utils/index"],
+      "@books": ["./src/lib/books/index"],
       "@hoc": ["./src/lib/hoc/index"],
       "@components/*": ["./src/components/*"],
       "@blocks": ["./src/blocks/index"],

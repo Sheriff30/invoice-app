@@ -195,6 +195,7 @@ export default defineConfig({
       { find: '@hooks', replacement: path.resolve(__dirname, 'src/lib/hooks') },
       { find: '@constants', replacement: path.resolve(__dirname, 'src/lib/constants') },
       { find: '@utils', replacement: path.resolve(__dirname, 'src/lib/utils') },
+      { find: '@books', replacement: path.resolve(__dirname, 'src/lib/books') },
       { find: '@hoc', replacement: path.resolve(__dirname, 'src/lib/hoc') },
       { find: '@components', replacement: path.resolve(__dirname, 'src/components') },
       { find: '@blocks', replacement: path.resolve(__dirname, 'src/blocks') },

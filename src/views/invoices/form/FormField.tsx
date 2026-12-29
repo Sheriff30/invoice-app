@@ -9,17 +9,13 @@ import { useAppTranslation } from '@hooks/shared';
 
 import { cn } from '@utils';
 
-import type { InvoiceForm, InvoiceFormError } from './invoiceForm';
-
-export const BOX = [
-  'type-strong bg-field text-fg border-border h-12 w-full rounded-lg border px-4.75 pt-0.5 outline-none transition-colors',
-  'hover:border-brand focus-visible:border-brand data-[state=open]:border-brand aria-invalid:border-danger caret-brand',
-].join(' ');
+import { BOX } from '@views/parts/Fields';
+import type { DocForm, DocFormError } from './docForm';
 
 type FieldFrameProps = {
   id: string;
   label: ReactNode;
-  error?: InvoiceFormError;
+  error?: DocFormError;
   className?: string;
   labelClassName?: string;
   children: ReactNode;
@@ -45,7 +41,7 @@ export const FieldFrame: FC<FieldFrameProps> = ({ id, label, error, className, l
   );
 };
 
-export type TextPath = Exclude<FieldPath<InvoiceForm>, 'terms' | 'items' | 'sender' | 'client' | `items.${number}`>;
+export type TextPath = Exclude<FieldPath<DocForm>, 'parts' | 'clientId' | 'items' | 'sender' | 'client' | `items.${number}`>;
 
 type FormFieldProps = Omit<ComponentProps<'input'>, 'name'> & {
   name: TextPath;
@@ -60,8 +56,8 @@ export const FormField: FC<FormFieldProps> = ({ name, label, className, labelCla
   const {
     register,
     formState: { errors },
-  } = useFormContext<InvoiceForm>();
-  const error = get(errors, name)?.message as InvoiceFormError | undefined;
+  } = useFormContext<DocForm>();
+  const error = get(errors, name)?.message as DocFormError | undefined;
   const { onChange, ...field } = register(name);
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {

@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { createBrowserRouter } from 'react-router';
 
-import { AppLayout, AuthGuard, AuthLayout, ErrorBoundary } from '@layouts';
+import { AppLayout, AuthGuard, AuthLayout, BookGate, ErrorBoundary } from '@layouts';
 
 import { appBlockRoutes, bareBlockRoutes, BlockErrorElement } from '../blocks';
 import InvoicesPage from '@pages/invoices/InvoicesPage';
@@ -12,6 +12,17 @@ import { NotFound } from './RoutePlaceholders';
 const LoginPage = lazy(() => import('@pages/auth/LoginPage'));
 
 const InvoicePage = lazy(() => import('@pages/invoices/InvoicePage'));
+const OverviewPage = lazy(() => import('@pages/books/OverviewPage'));
+const QuotesPage = lazy(() => import('@pages/books/QuotesPage'));
+const RepeatPage = lazy(() => import('@pages/books/RepeatPage'));
+const ClientsPage = lazy(() => import('@pages/books/ClientsPage'));
+const ClientPage = lazy(() => import('@pages/books/ClientPage'));
+const TimePage = lazy(() => import('@pages/books/TimePage'));
+const ExpensesPage = lazy(() => import('@pages/books/ExpensesPage'));
+const BankPage = lazy(() => import('@pages/books/BankPage'));
+const ReportsPage = lazy(() => import('@pages/books/ReportsPage'));
+const SettingsPage = lazy(() => import('@pages/books/SettingsPage'));
+const SharedPage = lazy(() => import('@pages/shared/SharedPage'));
 const ResetPasswordPage = lazy(() => import('@pages/auth/ResetPasswordPage'));
 const SignUpPage = lazy(() => import('@pages/auth/SignUpPage'));
 const ForgotPasswordPage = lazy(() => import('@pages/auth/ForgotPasswordPage'));
@@ -29,10 +40,40 @@ export const router = createBrowserRouter([
       </Suspense>
     ),
     children: [
-      { path: FULL_ROUTES_PATH.HOME.INDEX, element: <InvoicesPage /> },
-      { path: `${FULL_ROUTES_PATH.INVOICES.VIEW}/:code`, element: <InvoicePage /> },
+      {
+        element: <BookGate />,
+        children: [
+          { path: FULL_ROUTES_PATH.HOME.INDEX, element: <InvoicesPage /> },
+          { path: `${FULL_ROUTES_PATH.INVOICES.VIEW}/:code`, element: <InvoicePage /> },
+          { path: FULL_ROUTES_PATH.BOOKS.OVERVIEW, element: <OverviewPage /> },
+          { path: FULL_ROUTES_PATH.BOOKS.QUOTES, element: <QuotesPage /> },
+          { path: FULL_ROUTES_PATH.BOOKS.REPEAT, element: <RepeatPage /> },
+          { path: FULL_ROUTES_PATH.BOOKS.CLIENTS, element: <ClientsPage /> },
+          { path: `${FULL_ROUTES_PATH.BOOKS.CLIENTS}/:id`, element: <ClientPage /> },
+          { path: FULL_ROUTES_PATH.BOOKS.TIME, element: <TimePage /> },
+          { path: FULL_ROUTES_PATH.BOOKS.EXPENSES, element: <ExpensesPage /> },
+          { path: FULL_ROUTES_PATH.BOOKS.BANK, element: <BankPage /> },
+          { path: FULL_ROUTES_PATH.BOOKS.REPORTS, element: <ReportsPage /> },
+          { path: FULL_ROUTES_PATH.BOOKS.SETTINGS, element: <SettingsPage /> },
+        ],
+      },
       { element: <AuthGuard />, children: appBlockRoutes },
     ],
+  },
+
+  // A document as its client opens it: no bar, no account.
+  {
+    path: `${FULL_ROUTES_PATH.SHARED}/:token`,
+    element: (
+      <Suspense>
+        <SharedPage />
+      </Suspense>
+    ),
+    errorElement: (
+      <Suspense>
+        <RouteError />
+      </Suspense>
+    ),
   },
 
   // Outside the sign-in layout, which would send the session in the email's link straight on to the app.

@@ -17,4 +17,3 @@ export * from './useDataTableQuery';
 export * from './useAppTranslation';
 export * from './useBlockTranslation';
 export * from './useDataTableFilters';
-export * from './useNewInvoiceCurrency';

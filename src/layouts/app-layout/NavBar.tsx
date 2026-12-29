@@ -10,6 +10,8 @@ import { LANGUAGES } from '@constants';
 import { FULL_ROUTES_PATH } from '@routes';
 
 import { AccountMenu } from './AccountMenu';
+import { NavLinks } from './NavLinks';
+import { NavMenu } from './NavMenu';
 
 const CONTROL =
   'text-nav-icon hover:text-nav-icon-hover focus-ring flex size-10 cursor-pointer items-center justify-center rounded-full transition-colors';
@@ -34,8 +36,13 @@ export const NavBar: FC = () => {
 
       <nav
         aria-label={t('nav.label')}
-        className="desktop:mt-auto desktop:mb-5.25 desktop:ms-0 desktop:me-0 desktop:flex-col tablet:me-5.5 ms-auto me-3.5 flex items-center gap-1"
+        className="desktop:block desktop:my-4 desktop:min-h-0 desktop:overflow-y-auto desktop:p-1 hidden scrollbar-none"
       >
+        <NavLinks look="icons" />
+      </nav>
+      <NavMenu className={`${CONTROL} desktop:hidden ms-3`} />
+
+      <div className="desktop:mt-auto desktop:mb-5.25 desktop:ms-0 desktop:me-0 desktop:flex-col tablet:me-5.5 ms-auto me-3.5 flex items-center gap-1">
         <button
           type="button"
           lang={isRTL ? LANGUAGES.EN : LANGUAGES.AR}
@@ -60,7 +67,7 @@ export const NavBar: FC = () => {
             </Conditional.Else>
           </Conditional>
         </button>
-      </nav>
+      </div>
 
       <div className="border-nav-line tablet:px-8 desktop:h-auto desktop:w-full desktop:border-s-0 desktop:border-t desktop:px-0 desktop:py-6 flex h-full items-center justify-center border-s px-6">
         <AccountMenu />

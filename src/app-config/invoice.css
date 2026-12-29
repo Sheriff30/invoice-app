@@ -45,6 +45,9 @@
   --paid: #33d69f;
   --pending: #ff8f00;
   --draft: #373b53;
+  /* The same green and orange, dark enough to be read as words. */
+  --good: #1a7f5a;
+  --wait: #b35c00;
 
   --danger: #ec5757;
   --accent: #7c5dfa;
@@ -86,6 +89,8 @@
   --deep-hover: #1e2139;
 
   --draft: #dfe3fa;
+  --good: #33d69f;
+  --wait: #ff8f00;
 
   --accent: #7c5dfa;
   --accent-fg: #ffffff;
@@ -149,6 +154,8 @@
   --color-paid: var(--paid);
   --color-pending: var(--pending);
   --color-draft: var(--draft);
+  --color-good: var(--good);
+  --color-wait: var(--wait);
   --shadow-panel: var(--shadow-panel);
   --shadow-popup: var(--shadow-popup);
 }
@@ -166,8 +173,8 @@
   --grid-template-columns-parties-wide: 12.25rem 12.6875rem 1fr;
   /* The items on an invoice, and in its form. */
   --grid-template-columns-lines: 1fr 2.5rem 7.125rem 8.5625rem;
-  --grid-template-columns-item: 4rem 6.25rem 1fr 0.8125rem;
-  --grid-template-columns-item-wide: 13.375rem 2.875rem 6.25rem 1fr 0.8125rem;
+  --grid-template-columns-item: 3.25rem 1fr 3.25rem 1fr 0.8125rem;
+  --grid-template-columns-item-wide: 1fr 2.875rem 5.75rem 2.875rem 5.5rem 0.8125rem;
 }
 
 /* The design system's text styles: size, weight, line height and tracking together. */
@@ -239,6 +246,22 @@
 
   @media (48rem <= width < 64rem) {
     width: min(100% - 6rem, 42rem);
+  }
+}
+/* The pages the design never drew hold more, so they are wider. */
+@utility book-column {
+  /* The design's greys are its own; on these pages they are dark enough for WCAG AA. */
+  :root:not(.dark) & {
+    --label: #5c639b;
+    --fg-muted: #646a8e;
+    --quiet-fg: #5c639b;
+  }
+
+  width: min(100% - 3rem, 66rem);
+  margin-inline: auto;
+
+  @media (width >= 64rem) {
+    width: min(100% - 15rem, 66rem);
   }
 }
 /* An open invoice is a little wider than the list on a tablet. */
@@ -355,4 +378,13 @@
     color: var(--fg);
     opacity: 0.08;
   }
+}
+
+/* A business's own colour on its paper. The words on it turn dark or light with it. */
+@utility paper-band {
+  background: var(--mine, var(--brand));
+  color: oklch(from var(--mine, var(--brand)) round(1.21 - l) 0 0);
+}
+@utility paper-rule {
+  border-color: var(--mine, var(--brand));
 }

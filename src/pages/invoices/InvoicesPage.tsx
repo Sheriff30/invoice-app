@@ -1,5 +1,5 @@
-import { InvoiceList } from '@views/invoices/InvoiceList';
+import { DocList } from '@views/invoices/DocList';
 
 export default function InvoicesPage() {
-  return <InvoiceList />;
+  return <DocList kind="invoice" />;
 }

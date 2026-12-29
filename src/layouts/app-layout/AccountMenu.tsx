@@ -6,16 +6,13 @@ import { useQueryClient } from '@tanstack/react-query';
 import { DropdownMenu } from '@components/ui';
 import { Conditional } from '@components/utils';
 
-import type { Currency } from '@app-types';
-
 import { KitLink } from '@contexts';
-import { useAppTranslation, useAuth, useNewInvoiceCurrency, useToast } from '@hooks/shared';
+import { useAppTranslation, useAuth, useToast } from '@hooks/shared';
 
-import { resetDemoInvoices } from '@api/handlers/demoInvoices';
-import { CURRENCIES } from '@constants';
+import { resetDemoBooks } from '@api/handlers/demoBooks';
 import { FULL_ROUTES_PATH } from '@routes';
 
-import { Coins, LogIn, LogOut, RotateCcw, UserPlus, UserRound } from 'lucide-react';
+import { LogIn, LogOut, RotateCcw, UserPlus, UserRound } from 'lucide-react';
 
 const ITEM = 'h-10 gap-3 px-3 font-medium';
 
@@ -26,7 +23,6 @@ export const AccountMenu: FC = () => {
   const { pathname } = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [currency, setCurrency] = useNewInvoiceCurrency();
 
   const name = currentUser?.name.trim() || currentUser?.email || '';
   const [initial] = name;
@@ -34,8 +30,8 @@ export const AccountMenu: FC = () => {
   const next = `?next=${encodeURIComponent(pathname)}`;
 
   const handleReset = () => {
-    resetDemoInvoices();
-    void queryClient.invalidateQueries({ queryKey: ['invoices'] });
+    resetDemoBooks();
+    void queryClient.invalidateQueries({ queryKey: ['book'] });
     toast({ title: t('account.resetDone'), tone: 'success' });
   };
 
@@ -91,24 +87,6 @@ export const AccountMenu: FC = () => {
           </DropdownMenu.Item>
           <DropdownMenu.Separator />
         </Conditional.If>
-
-        <DropdownMenu.Sub>
-          <DropdownMenu.SubTrigger className={ITEM}>
-            <Coins aria-hidden />
-            {t('account.currency')}
-          </DropdownMenu.SubTrigger>
-          <DropdownMenu.Portal>
-            <DropdownMenu.SubContent collisionPadding={16} className="shadow-popup rounded-panel p-2">
-              <DropdownMenu.RadioGroup value={currency} onValueChange={(value) => setCurrency(value as Currency)}>
-                {CURRENCIES.map((code) => (
-                  <DropdownMenu.RadioItem key={code} value={code} className="h-9">
-                    {t(`currency.${code}`)}
-                  </DropdownMenu.RadioItem>
-                ))}
-              </DropdownMenu.RadioGroup>
-            </DropdownMenu.SubContent>
-          </DropdownMenu.Portal>
-        </DropdownMenu.Sub>
 
         <Conditional>
           <Conditional.If condition={isAuthed}>
